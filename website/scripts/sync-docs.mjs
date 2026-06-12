@@ -29,7 +29,7 @@ const repoDir = path.resolve(websiteDir, '..');
 const docsOut = path.join(websiteDir, 'docs');
 const shotsOut = path.join(websiteDir, 'static', 'screenshots');
 
-const GH = 'https://github.com/OWNER/REPO';
+const GH = 'https://github.com/sumitaich1998/kurukshetra-fps';
 
 // out filename  ->  repo-relative source path
 const SOURCES = [

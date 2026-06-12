@@ -11,8 +11,8 @@
 
 const { themes: prismThemes } = require('prism-react-renderer');
 
-const ORG = 'OWNER';
-const PROJECT = 'REPO';
+const ORG = 'sumitaich1998';
+const PROJECT = 'kurukshetra-fps';
 const GITHUB_URL = `https://github.com/${ORG}/${PROJECT}`;
 
 /** @type {import('@docusaurus/types').Config} */
@@ -21,7 +21,7 @@ const config = {
   tagline: 'Fight dinosaurs, aliens & robots across three battlefields — on phone, VR and desktop.',
   favicon: 'img/favicon.svg',
 
-  // ── GitHub Pages settings (PLACEHOLDERS — replace OWNER/REPO) ──
+  // ── GitHub Pages settings ──
   url: `https://${ORG}.github.io`,
   baseUrl: `/${PROJECT}/`,
   organizationName: ORG,

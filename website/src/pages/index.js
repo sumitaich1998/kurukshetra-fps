@@ -18,8 +18,7 @@ const MAPS = [
   { emoji: '🎓', title: 'SVNIT Surat', note: 'A campus siege across academic blocks, hostels and sports grounds.' },
 ];
 
-// MAINTAINER: replace OWNER/REPO with your GitHub slug for the Star button.
-const GITHUB_URL = 'https://github.com/OWNER/REPO';
+const GITHUB_URL = 'https://github.com/sumitaich1998/kurukshetra-fps';
 
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();

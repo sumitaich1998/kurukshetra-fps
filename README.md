@@ -1,16 +1,3 @@
-<!--
-  ┌───────────────────────────────────────────────────────────────────────────┐
-  │ MAINTAINER — DO THIS BEFORE PUBLISHING:                                      │
-  │  1. Find-and-replace  OWNER/REPO  with your GitHub slug (e.g. you/kurukshetra-fps) │
-  │     so the CI badge, stars badge and Star-History chart resolve.            │
-  │  2. Add the 3 marked image assets (see the HTML comments below):            │
-  │       • docs/screenshots/hero-banner.png   (HERO BANNER)                    │
-  │       • docs/screenshots/logo.png          (LOGO)                           │
-  │       • docs/screenshots/demo.gif          (GAMEPLAY DEMO GIF)              │
-  │  3. Confirm the boss-model license note in CREDITS.md.                      │
-  └───────────────────────────────────────────────────────────────────────────┘
--->
-
 <div align="center">
 
 <!-- ░░░ LOGO PLACEHOLDER ░░░
@@ -24,23 +11,24 @@
 ### Fight dinosaurs, aliens & robots across three battlefields.
 
 **A Three.js first-person shooter where a lone divine warrior holds the line against unending waves of dinosaurs, aliens and robots — across three hand-built worlds: Kurukshetra, Mumbai and SVNIT Surat.**
-Ships on **Android/Web**, **Meta Quest 3 (VR + Mixed Reality)** and **Desktop (Chrome + macOS)**.
+Ships on **Web**, **Android**, **iOS**, **Meta Quest 3 (VR)** and **Desktop (Chrome PWA + macOS app)** — all from this one repo.
 
-<!-- Primary badge row (these are always valid). OWNER/REPO badges light up once you set the slug. -->
+<!-- Primary badge row -->
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/sumitaich1998/kurukshetra-fps/actions/workflows/ci.yml/badge.svg)](https://github.com/sumitaich1998/kurukshetra-fps/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-875%20passing-brightgreen.svg)](https://github.com/sumitaich1998/kurukshetra-fps/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-purple.svg)](CODE_OF_CONDUCT.md)
-[![Stars](https://img.shields.io/github/stars/OWNER/REPO?style=social)](https://github.com/OWNER/REPO/stargazers)
-[![Docs site](https://img.shields.io/badge/docs-site-2ea44f.svg)](https://OWNER.github.io/REPO/)
+[![Stars](https://img.shields.io/github/stars/sumitaich1998/kurukshetra-fps?style=social)](https://github.com/sumitaich1998/kurukshetra-fps/stargazers)
+[![Docs site](https://img.shields.io/badge/docs-site-2ea44f.svg)](https://sumitaich1998.github.io/kurukshetra-fps/)
 
 [![Android | Web](https://img.shields.io/badge/Android%20%7C%20Web-3DDC84?logo=android&logoColor=white)](docs/BUILD.md#android-capacitor)
-[![Meta Quest 3 — VR + MR](https://img.shields.io/badge/Meta%20Quest%203-VR%20%2B%20MR-0467DF?logo=meta&logoColor=white)](docs/BUILD.md#quest-3-vr--mr-bubblewrap-pwa--twa)
+[![Meta Quest 3 — VR](https://img.shields.io/badge/Meta%20Quest%203-VR-0467DF?logo=meta&logoColor=white)](docs/BUILD.md#quest-3-vr-bubblewrap-pwa--twa)
 [![Desktop — macOS](https://img.shields.io/badge/Desktop-macOS-000000?logo=apple&logoColor=white)](docs/BUILD.md#desktop-chrome-pwa--macos-app-electron)
 [![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![WebXR](https://img.shields.io/badge/WebXR-FF3B30)](https://immersiveweb.dev/)
 
-[**▶️ Quick Start**](#-quick-start) · [**🌐 Maps**](#-maps) · [**🎮 Gameplay**](docs/GAMEPLAY.md) · [**📖 Documentation site**](https://OWNER.github.io/REPO/) · [**🛣️ Roadmap**](docs/ROADMAP.md) · [**🤝 Contribute**](CONTRIBUTING.md)
+[**▶️ Quick Start**](#-quick-start) · [**🌐 Maps**](#-maps) · [**🎮 Gameplay**](docs/GAMEPLAY.md) · [**📖 Documentation site**](https://sumitaich1998.github.io/kurukshetra-fps/) · [**🛣️ Roadmap**](docs/ROADMAP.md) · [**🤝 Contribute**](CONTRIBUTING.md)
 
 <!-- ░░░ HERO BANNER PLACEHOLDER ░░░
      Add a wide title/banner image at docs/screenshots/hero-banner.png
@@ -241,7 +229,7 @@ Deep dive: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## 📚 Documentation
 
-📖 **Browse the full [documentation site](https://OWNER.github.io/REPO/)** (Docusaurus,
+📖 **Browse the full [documentation site](https://sumitaich1998.github.io/kurukshetra-fps/)** (Docusaurus,
 with search) — or read the same docs right here on GitHub. The site is generated from
 these files; see [`website/`](website/README.md).
 
@@ -251,7 +239,7 @@ The documentation set lives in **[`docs/`](docs/README.md)**:
 | --- | --- |
 | 🎮 [Gameplay](docs/GAMEPLAY.md) | Weapons, abilities, enemy roster, progression, economy, waves, difficulties, modes. |
 | 📐 [Architecture](docs/ARCHITECTURE.md) | Module map, frame loop, the world contract, quality/LOD, rendering, entities. |
-| 🔨 [Build & Deploy](docs/BUILD.md) | Web, Android, Quest VR/MR and Desktop builds end-to-end. |
+| 🔨 [Build & Deploy](docs/BUILD.md) | Web, Android, iOS, Quest VR and Desktop/macOS builds end-to-end. |
 | 🛣️ [Roadmap](docs/ROADMAP.md) · ❓ [FAQ](docs/FAQ.md) | Where it's headed · common questions. |
 | 🤝 [Contributing](CONTRIBUTING.md) · 📜 [Credits](CREDITS.md) · 🗒️ [Changelog](CHANGELOG.md) | Get involved · attribution · history. |
 
@@ -259,9 +247,9 @@ The documentation set lives in **[`docs/`](docs/README.md)**:
 
 ## 🚧 Roadmap
 
-Shipped: 3 maps, full combat + meta, the VR/MR port, and the Desktop/macOS port.
-Next up: on-device 72 Hz VR tuning, deeper Mixed Reality (depth occlusion,
-scene-mesh collision), and more content.
+Shipped: 3 maps, full combat + meta, Quest 3 VR, Desktop/macOS, an iOS scaffold
+and an 875-test suite — all in this repo. Next up: on-device 72 Hz VR tuning,
+signed store releases, and more content.
 
 **→ Full roadmap: [docs/ROADMAP.md](docs/ROADMAP.md)**
 
@@ -289,8 +277,10 @@ progress is saved in your browser's `localStorage`.
 <details>
 <summary><strong>What can I run it on?</strong></summary>
 
-Android & any modern browser, Meta Quest 3 (VR + MR), and Desktop (Chrome PWA +
-macOS app). iOS isn't a packaged target yet.
+Any modern browser (desktop Chrome plays with keyboard + mouse and installs as a
+PWA), Android (Capacitor APK), Meta Quest 3 VR (`xr.html` WebXR entry), and
+macOS (Electron `.app`). An iOS Capacitor scaffold is included (needs Apple
+Developer signing). See [docs/BUILD.md](docs/BUILD.md).
 </details>
 
 ---
@@ -306,6 +296,12 @@ adding a map / weapon / enemy / ability in **[CONTRIBUTING.md](CONTRIBUTING.md)*
 - 💚 Be excellent — [Code of Conduct](CODE_OF_CONDUCT.md)
 - 🔐 Found a vulnerability? [Security policy](SECURITY.md)
 
+### Contributors
+
+Thanks to everyone who helps make the project better!
+
+[![Contributors](https://contrib.rocks/image?repo=sumitaich1998/kurukshetra-fps)](https://github.com/sumitaich1998/kurukshetra-fps/graphs/contributors)
+
 ---
 
 ## ⭐ Star this repo
@@ -314,8 +310,7 @@ If a gloriously over-the-top mythic FPS — dinosaurs, aliens and robots versus 
 divine warrior — made you grin, a **star** helps others find the project and
 genuinely fuels development. Thank you! 🙏
 
-<!-- The chart below renders once OWNER/REPO is set to your GitHub slug. -->
-[![Star History Chart](https://api.star-history.com/svg?repos=OWNER/REPO&type=Date)](https://star-history.com/#OWNER/REPO&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=sumitaich1998/kurukshetra-fps&type=Date)](https://star-history.com/#sumitaich1998/kurukshetra-fps&Date)
 
 ---
 

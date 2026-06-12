@@ -1,13 +1,12 @@
 # Issue-template chooser configuration.
-# NOTE: replace OWNER/REPO below with your GitHub slug once the repo is hosted.
 blank_issues_enabled: false
 contact_links:
   - name: 💬 Questions & ideas (Discussions)
-    url: https://github.com/OWNER/REPO/discussions
+    url: https://github.com/sumitaich1998/kurukshetra-fps/discussions
     about: Ask questions, share builds, or discuss ideas before filing an issue.
   - name: 📖 Documentation
-    url: https://github.com/OWNER/REPO/tree/main/docs
+    url: https://github.com/sumitaich1998/kurukshetra-fps/tree/main/docs
     about: Architecture, Gameplay, Build & FAQ.
   - name: ❓ FAQ
-    url: https://github.com/OWNER/REPO/blob/main/docs/FAQ.md
+    url: https://github.com/sumitaich1998/kurukshetra-fps/blob/main/docs/FAQ.md
     about: Common questions (maps, performance, platforms, privacy).
