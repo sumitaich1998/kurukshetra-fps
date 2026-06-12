@@ -1,0 +1,74 @@
+# electron-builder configuration for "Kurukshetra FPS" (macOS desktop)
+#
+# Produces a standalone, double-clickable macOS app for Apple Silicon (arm64):
+#   - a .app  (via the `dir` target)  -> release/mac-arm64/Kurukshetra FPS.app
+#   - a .dmg  (via the `dmg` target)  -> release/Kurukshetra FPS-<version>-arm64.dmg
+#
+# The app is an Electron wrapper around the static Vite build in dist/.
+# It is AD-HOC signed (mac.identity: "-") so it runs on the builder's OWN Mac
+# without macOS reporting it as "damaged". It is NOT notarized — distributing it
+# to other Macs would require a paid Apple Developer ID certificate plus
+# notarization (mac.notarize) and a Developer ID identity instead of null.
+#
+# Invoked by the `app:build` npm script (owned by the electron shell lane):
+#   electron-builder --mac --arm64   (config auto-loaded from this file)
+
+appId: com.kurukshetrafps.desktop
+productName: Kurukshetra FPS
+
+directories:
+  output: release
+  buildResources: build
+
+# Everything that ends up inside the packaged app. electron-builder always also
+# bundles package.json + production node_modules + the Electron runtime itself.
+files:
+  - dist/**
+  - electron/**
+  - package.json
+
+# This is a local, ad-hoc build that is never uploaded anywhere, so there is no
+# publish/auto-update provider. Setting this to null disables generation of the
+# electron-updater metadata (latest-mac.yml). Without it, electron-builder tries
+# to infer a GitHub provider from the (remote-less) git config and crashes in
+# createUpdateInfoTasks with "Cannot read properties of null (reading 'provider')".
+publish: null
+
+mac:
+  category: public.app-category.games
+  icon: build/icon.icns
+  # Ad-hoc signing: no Developer ID. Apple Silicon binaries must be at least
+  # ad-hoc signed to launch, and an ad-hoc signature also re-seals the whole
+  # bundle's resources so macOS does not flag the .app as "damaged".
+  #
+  # NB: in electron-builder, `identity: null` means SKIP signing entirely, which
+  # leaves the bundle's resource seal broken after the rename/Info.plist rewrite
+  # (codesign --verify fails: "code has no resources but signature indicates they
+  # must be present"). The value that actually performs an ad-hoc `codesign -s -`
+  # pass (and applies hardenedRuntime + the entitlements below) is "-".
+  identity: "-"
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Minimum supported macOS (Apple Silicon shipped with Big Sur 11).
+  minimumSystemVersion: "11.0"
+  target:
+    - target: dir
+      arch:
+        - arm64
+    - target: dmg
+      arch:
+        - arm64
+
+dmg:
+  title: Kurukshetra FPS
+  # Don't attempt to sign the .dmg with a real identity (we're ad-hoc only).
+  sign: false
+  contents:
+    - x: 130
+      y: 220
+      type: file
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications

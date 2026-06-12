@@ -1,0 +1,17 @@
+{
+  "appId": "com.cloudai.mahabharatfps",
+  "appName": "Kurukshetra FPS",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#1a0a05"
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

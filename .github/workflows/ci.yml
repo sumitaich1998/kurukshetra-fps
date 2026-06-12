@@ -1,0 +1,52 @@
+name: CI
+
+# Builds the web bundle (flat + VR entries), runs the Vitest suite and
+# syntax-checks every source module on each push / PR. This is what makes the
+# "CI" build badge in README.md legitimate once the repo is hosted on GitHub.
+# It assumes the repository root is the kurukshetra-fps project
+# (package.json + package-lock.json at the root).
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & syntax-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies (clean, from lockfile)
+        run: npm ci
+        env:
+          # CI only builds + tests; the Electron/Puppeteer browser binaries
+          # are not needed and just slow the install down.
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+          PUPPETEER_SKIP_DOWNLOAD: '1'
+
+      - name: Production build (Vite)
+        run: npm run build
+
+      - name: Syntax-check all source modules (node --check)
+        run: find src -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Unit & integration tests (Vitest)
+        run: npm test
+
+      - name: Confirm build output exists
+        run: test -f dist/index.html && test -f dist/xr.html && echo "dist/ built OK (flat + xr)"
